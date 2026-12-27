@@ -7,6 +7,8 @@ against the hotel's keep policy, and the app drafts the notification email to th
 Built at the **[Tokyo Agent Hackathon, Oct 17 2026](https://luma.com/b2s69r8p?tk=N6eQsQ)**
 by Team Ankha.
 
+![The Tool tab — a photographed room classified into items with retention classes, policy deadlines, and a draft guest email](assets/screenshots/tool.png)
+
 ---
 
 ## Table of contents
@@ -37,6 +39,8 @@ bottleneck is everything that happens *after* the photo.
 
 **Lost and Noted turns that one photo into a completed ledger entry.** The only manual steps
 left are confirming the result and tapping "send".
+
+![Problem & Risks tab — the retention categories and their keep policies](assets/screenshots/problem.png)
 
 ## Implementation
 
@@ -113,6 +117,8 @@ software acts.
    automatically and a draft email appears with a one-tap send (stubbed in the demo).
 5. A live server log stream (`GET /api/logs`, SSE) shows every AI call, file upload, and
    latency figure — used for the demo slide.
+
+![Demo tab — live API log of an end-to-end classification: upload, glm-5.3-flash inference, token usage, and cost](assets/screenshots/demo-log.png)
 
 ### Tech stack
 
