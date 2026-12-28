@@ -109,33 +109,30 @@ software acts.
 
 ### Why ai&?
 
-The photos sent to the model are not neutral images: they can capture a guest's passport or
-credit card (both land in the `valuable` class), and each is tied to a room number — and
-through the guest registry, to an identifiable person. Hotels already hold guest personal
-data as a matter of law (the [Inns and Hotels Act](https://mlit.go.jp/kankocho/minpaku/overview/minpaku/law2_en.html)
-requires a guest register), so this app's entire data flow is personal data under Japan's
-[Act on the Protection of Personal Information](https://www.ppc.go.jp/en/legal/) (APPI).
+Room photos may capture passports or payment cards, and the prototype links the room number
+to a guest record. A hotel deploying this workflow would need to assess that data flow under
+Japan's Act on the Protection of Personal Information (APPI). The
+[Inns and Hotels Act, Art. 6](https://www.mhlw.go.jp/web/t_doc?dataId=79088000&dataType=0&pageNo=1)
+requires hotels to maintain a guest register.
 
-Japan has **no blanket data-localization mandate for hotel data** — but APPI draws a sharp
-line between domestic and foreign processors, and that line decided the platform choice:
+- **Domestic processing.** Under APPI Art. 27(5)(i), a service provider that handles personal
+  data within the scope of an entrustment is excluded from the ordinary third-party provision
+  rule. The hotel still has duties such as supervising its processor under Art. 25.
+  [APPI text](https://www.ppc.go.jp/files/pdf/APPI_english.pdf)
+- **Processing by a recipient abroad.** APPI Art. 28 can apply even when the recipient is
+  an entrusted processor. If the consent route applies, the hotel must provide prescribed
+  information before obtaining the guest's consent. The statute also provides alternatives
+  and exceptions, including designated jurisdictions and recipients that maintain equivalent
+  safeguards. The PPC explains that a server in Japan alone does not determine whether a
+  foreign cloud provider falls within Art. 28. This depends on how and where the provider
+  handles the personal data. [PPC guidance on overseas transfers](https://www.ppc.go.jp/personalinfo/legal/guidelines_offshore/) ·
+  [PPC Q&A 12-1 and 12-4](https://www.ppc.go.jp/personalinfo/faq/APPI_QA/)
 
-- **Entrusting data to a vendor inside Japan is simple.** It is a routine entrustment that
-  needs no consent from the guest ([APPI Art. 27(5)(i)](https://abe-legal.jp/en/columns/appi-cross-border-transfer-overseas-parent-data-sharing)).
-- **Sending the same data to a vendor outside Japan triggers [Article 28](https://abe-legal.jp/en/columns/appi-cross-border-transfer-overseas-parent-data-sharing).**
-  The hotel must obtain the guest's prior consent *after disclosing the destination country,
-  that country's privacy laws, and the recipient's safeguards* — unless the recipient is in
-  the EU or UK (the only jurisdictions the regulator, the PPC, recognizes as equivalent) or
-  operates an "equivalent-measures" system, which must then be re-verified roughly once a
-  year, with provision records kept for up to three years. Breaching a PPC order over such
-  transfers carries corporate fines of up to ¥100 million. A typical US-hosted vision API
-  puts a hotel squarely inside this machinery — the entrustment exception does *not* apply
-  to foreign recipients.
-
-ai& runs every request on its own infrastructure in Japan and states that customer data is
-"processed in Japan and … never used for training", with zero data retention on by default
-([ai&](https://www.aiand.com/inference)). Keeping inference domestic leaves the AI call on
-the simple side of the line: a plain domestic entrustment — no cross-border consent route,
-no equivalence audits.
+We chose ai& so the inference step could process sensitive hotel photos in Japan. Section C.2
+of its [Inference Terms](https://www.aiand.com/legal/inference-terms-of-service) commits to
+processing customer content on infrastructure in Japan and limits transfers outside Japan to
+specified exceptions. Section C.3 states that ai& retains customer content for up to 30 days by
+default. The app requests deletion of uploaded files after inference.
 
 Two practical reasons stacked on top:
 
@@ -143,11 +140,6 @@ Two practical reasons stacked on top:
   inference round-trips were 3.9–4.4 s (see [Results](#runtime--cost-measured-2026-12-27-via-the-production-files-api-path-n--4-per-scene)).
 - **Cost** — `glm-5.3-flash` was the cheapest vision-capable model on the platform, at
   ≈ $0.003 per room.
-
-Sources: [APPI law texts — PPC (regulator)](https://www.ppc.go.jp/en/legal/) ·
-[APPI Art. 28 cross-border mechanics (lawyer-reviewed)](https://abe-legal.jp/en/columns/appi-cross-border-transfer-overseas-parent-data-sharing) ·
-[ai& inference — data residency claims](https://www.aiand.com/inference) ·
-[Inns and Hotels Act (MLIT)](https://mlit.go.jp/kankocho/minpaku/overview/minpaku/law2_en.html)
 
 ### Staff flow
 
